@@ -1,0 +1,154 @@
+2026-08-22 21:07:55,805 [INFO] pipeline: ============================================================
+2026-08-22 21:07:55,805 [INFO] pipeline: IOWA COMMUNITY BANK CREDIT RISK ENGINE — Phase 1
+2026-08-22 21:07:55,806 [INFO] pipeline: ============================================================
+2026-08-22 21:07:55,807 [INFO] pipeline: 
+--- Step 1: Fetching Iowa bank institutions ---
+2026-08-22 21:07:55,808 [INFO] fetcher: Fetching Iowa institutions from FDIC API...
+2026-08-22 21:07:56,385 [INFO] fetcher:   Fetched 226 institutions (offset=0)
+2026-08-22 21:07:56,398 [INFO] fetcher: Total Iowa institutions: 226
+2026-08-22 21:07:56,399 [INFO] pipeline: Found 226 active Iowa institutions.
+2026-08-22 21:07:56,399 [INFO] pipeline: 
+--- Step 2: Fetching quarterly financials ---
+2026-08-22 21:07:56,401 [INFO] fetcher: Starting financial data pull for 226 banks...
+2026-08-22 21:08:01,472 [INFO] fetcher:   Progress: 25 / 226 banks fetched
+2026-08-22 21:08:06,535 [INFO] fetcher:   Progress: 50 / 226 banks fetched
+2026-08-22 21:08:11,444 [INFO] fetcher:   Progress: 75 / 226 banks fetched
+2026-08-22 21:08:16,304 [INFO] fetcher:   Progress: 100 / 226 banks fetched
+2026-08-22 21:08:52,278 [INFO] fetcher:   Progress: 125 / 226 banks fetched
+2026-08-22 21:09:58,306 [INFO] fetcher:   Progress: 150 / 226 banks fetched
+2026-08-22 21:10:03,134 [INFO] fetcher:   Progress: 175 / 226 banks fetched
+2026-08-22 21:10:07,905 [INFO] fetcher:   Progress: 200 / 226 banks fetched
+2026-08-22 21:10:13,192 [INFO] fetcher:   Progress: 225 / 226 banks fetched
+2026-08-22 21:10:13,369 [INFO] fetcher:   Progress: 226 / 226 banks fetched
+2026-08-22 21:10:13,371 [INFO] fetcher: Fetch complete: 226 succeeded, 0 failed, 37078 total bank-quarter observations.
+2026-08-22 21:10:13,371 [INFO] pipeline: 
+--- Step 3: Loading data into SQLite ---
+2026-08-22 21:10:13,424 [INFO] database: Database initialized at data/iowa_banks.db
+2026-08-22 21:10:13,433 [INFO] database: Loaded 226 institutions into database.
+2026-08-22 21:10:13,636 [INFO] database: Loaded 37078 bank-quarter observations into financials_raw.
+2026-08-22 21:10:13,636 [INFO] pipeline: 
+--- Step 4: Detecting mergers & acquisitions ---
+2026-08-22 21:10:13,673 [INFO] database: M&A detection: no ceased banks identified.
+2026-08-22 21:10:13,674 [INFO] pipeline: 
+--- Step 5: Engineering credit-risk ratios ---
+2026-08-22 21:10:14,080 [INFO] ratios: Computed ratios for 37078 bank-quarter observations.
+2026-08-22 21:10:14,098 [INFO] pipeline: 
+--- Step 6: Pipeline summary ---
+2026-08-22 21:10:14,106 [INFO] pipeline:   Database:              data/iowa_banks.db
+2026-08-22 21:10:14,107 [INFO] pipeline:   Total institutions:    226
+2026-08-22 21:10:14,107 [INFO] pipeline:   Active banks:          226
+2026-08-22 21:10:14,107 [INFO] pipeline:   Ceased (M&A):          0
+2026-08-22 21:10:14,107 [INFO] pipeline:   Bank-quarter obs:      37078
+2026-08-22 21:10:14,107 [INFO] pipeline:   Latest quarter:        2026-03-31
+2026-08-22 21:10:14,107 [INFO] pipeline:   Ratios computed:       37078 rows
+2026-08-22 21:10:14,107 [INFO] pipeline:   Pipeline elapsed:      138.3 seconds
+2026-08-22 21:10:14,108 [INFO] pipeline: ============================================================
+2026-08-22 21:42:18,184 [INFO] pipeline: ============================================================
+2026-08-22 21:42:18,184 [INFO] pipeline: IOWA COMMUNITY BANK CREDIT RISK ENGINE — Phase 1
+2026-08-22 21:42:18,185 [INFO] pipeline: ============================================================
+2026-08-22 21:42:18,185 [INFO] pipeline: 
+--- Step 1: Fetching Iowa bank institutions ---
+2026-08-22 21:42:18,201 [INFO] fetcher: Loaded 226 institutions from cache.
+2026-08-22 21:42:18,202 [INFO] pipeline: Found 226 active Iowa institutions.
+2026-08-22 21:42:18,202 [INFO] pipeline: 
+--- Step 2: Fetching quarterly financials ---
+2026-08-22 21:42:18,203 [INFO] fetcher: Starting financial data pull for 226 banks...
+2026-08-22 21:42:19,252 [INFO] fetcher:   Progress: 25 / 226 banks fetched
+2026-08-22 21:42:20,223 [INFO] fetcher:   Progress: 50 / 226 banks fetched
+2026-08-22 21:42:21,265 [INFO] fetcher:   Progress: 75 / 226 banks fetched
+2026-08-22 21:42:22,634 [INFO] fetcher:   Progress: 100 / 226 banks fetched
+2026-08-22 21:42:24,026 [INFO] fetcher:   Progress: 125 / 226 banks fetched
+2026-08-22 21:42:25,013 [INFO] fetcher:   Progress: 150 / 226 banks fetched
+2026-08-22 21:42:26,072 [INFO] fetcher:   Progress: 175 / 226 banks fetched
+2026-08-22 21:42:27,768 [INFO] fetcher:   Progress: 200 / 226 banks fetched
+2026-08-22 21:42:29,442 [INFO] fetcher:   Progress: 225 / 226 banks fetched
+2026-08-22 21:42:29,551 [INFO] fetcher:   Progress: 226 / 226 banks fetched
+2026-08-22 21:42:29,553 [INFO] fetcher: Fetch complete: 226 succeeded, 0 failed, 37078 total bank-quarter observations.
+2026-08-22 21:42:29,553 [INFO] pipeline: 
+--- Step 3: Loading data into SQLite ---
+2026-08-22 21:42:29,600 [INFO] database: Database initialized at data/iowa_banks.db
+2026-08-22 21:42:29,611 [INFO] database: Loaded 226 institutions into database.
+2026-08-22 21:42:30,208 [INFO] database: Loaded 37078 bank-quarter observations into financials_raw.
+2026-08-22 21:42:30,209 [INFO] pipeline: 
+--- Step 4: Detecting mergers & acquisitions ---
+2026-08-22 21:42:30,226 [INFO] database: M&A detection: no ceased banks identified.
+2026-08-22 21:42:30,226 [INFO] pipeline: 
+--- Step 5: Engineering credit-risk ratios ---
+2026-08-22 21:42:31,751 [INFO] ratios: Computed ratios for 37078 bank-quarter observations.
+2026-08-22 21:42:31,775 [INFO] pipeline: 
+--- Step 6: Pipeline summary ---
+2026-08-22 21:42:31,782 [INFO] pipeline:   Database:              data/iowa_banks.db
+2026-08-22 21:42:31,782 [INFO] pipeline:   Total institutions:    226
+2026-08-22 21:42:31,783 [INFO] pipeline:   Active banks:          226
+2026-08-22 21:42:31,783 [INFO] pipeline:   Ceased (M&A):          0
+2026-08-22 21:42:31,783 [INFO] pipeline:   Bank-quarter obs:      37078
+2026-08-22 21:42:31,783 [INFO] pipeline:   Latest quarter:        2026-03-31
+2026-08-22 21:42:31,784 [INFO] pipeline:   Ratios computed:       37078 rows
+2026-08-22 21:42:31,784 [INFO] pipeline:   Pipeline elapsed:      13.6 seconds
+2026-08-22 21:42:31,784 [INFO] pipeline: ============================================================
+2026-08-22 21:43:24,007 [INFO] pipeline: ============================================================
+2026-08-22 21:43:24,008 [INFO] pipeline: IOWA COMMUNITY BANK CREDIT RISK ENGINE — Phase 1
+2026-08-22 21:43:24,008 [INFO] pipeline: ============================================================
+2026-08-22 21:43:24,009 [INFO] pipeline: 
+--- Step 1: Fetching Iowa bank institutions ---
+2026-08-22 21:43:24,010 [INFO] fetcher: Loaded 226 institutions from cache.
+2026-08-22 21:43:24,010 [INFO] pipeline: Found 226 active Iowa institutions.
+2026-08-22 21:43:24,011 [INFO] pipeline: 
+--- Step 2: Fetching quarterly financials ---
+2026-08-22 21:43:24,011 [INFO] fetcher: Starting financial data pull for 226 banks...
+2026-08-22 21:43:24,058 [INFO] fetcher:   Progress: 25 / 226 banks fetched
+2026-08-22 21:43:24,098 [INFO] fetcher:   Progress: 50 / 226 banks fetched
+2026-08-22 21:43:24,136 [INFO] fetcher:   Progress: 75 / 226 banks fetched
+2026-08-22 21:43:24,213 [INFO] fetcher:   Progress: 100 / 226 banks fetched
+2026-08-22 21:43:24,259 [INFO] fetcher:   Progress: 125 / 226 banks fetched
+2026-08-22 21:43:24,308 [INFO] fetcher:   Progress: 150 / 226 banks fetched
+2026-08-22 21:43:24,342 [INFO] fetcher:   Progress: 175 / 226 banks fetched
+2026-08-22 21:43:24,392 [INFO] fetcher:   Progress: 200 / 226 banks fetched
+2026-08-22 21:43:24,439 [INFO] fetcher:   Progress: 225 / 226 banks fetched
+2026-08-22 21:43:24,441 [INFO] fetcher:   Progress: 226 / 226 banks fetched
+2026-08-22 21:43:24,443 [INFO] fetcher: Fetch complete: 226 succeeded, 0 failed, 37078 total bank-quarter observations.
+2026-08-22 21:43:24,443 [INFO] pipeline: 
+--- Step 3: Loading data into SQLite ---
+2026-08-22 21:43:24,453 [INFO] database: Database initialized at data/iowa_banks.db
+2026-08-22 21:43:24,461 [INFO] database: Loaded 226 institutions into database.
+2026-08-22 21:43:24,886 [INFO] database: Loaded 37078 bank-quarter observations into financials_raw.
+2026-08-22 21:43:24,886 [INFO] pipeline: 
+--- Step 4: Detecting mergers & acquisitions ---
+2026-08-22 21:43:24,903 [INFO] database: M&A detection: no ceased banks identified.
+2026-08-22 21:43:24,903 [INFO] pipeline: 
+--- Step 5: Engineering credit-risk ratios ---
+2026-08-22 21:43:25,988 [INFO] ratios: Computed ratios for 37078 bank-quarter observations.
+2026-08-22 21:43:26,019 [INFO] pipeline: 
+--- Step 6: Pipeline summary ---
+2026-08-22 21:43:26,025 [INFO] pipeline:   Database:              data/iowa_banks.db
+2026-08-22 21:43:26,025 [INFO] pipeline:   Total institutions:    226
+2026-08-22 21:43:26,025 [INFO] pipeline:   Active banks:          226
+2026-08-22 21:43:26,025 [INFO] pipeline:   Ceased (M&A):          0
+2026-08-22 21:43:26,026 [INFO] pipeline:   Bank-quarter obs:      37078
+2026-08-22 21:43:26,026 [INFO] pipeline:   Latest quarter:        2026-03-31
+2026-08-22 21:43:26,026 [INFO] pipeline:   Ratios computed:       37078 rows
+2026-08-22 21:43:26,026 [INFO] pipeline:   Pipeline elapsed:      2.0 seconds
+2026-08-22 21:43:26,027 [INFO] pipeline: ============================================================
+2026-08-22 21:44:01,873 [INFO] pipeline: 
+============================================================
+2026-08-22 21:44:01,874 [INFO] pipeline: PHASE 2: PEER BENCHMARKING & RISK SCORING
+2026-08-22 21:44:01,874 [INFO] pipeline: ============================================================
+2026-08-22 21:44:01,885 [INFO] database: Database initialized at data/iowa_banks.db
+2026-08-22 21:44:01,888 [INFO] pipeline: 
+--- Step 7: Building peer groups ---
+2026-08-22 21:44:01,996 [INFO] benchmarking: Built peer groups for 226 banks.
+2026-08-22 21:44:01,997 [INFO] pipeline: 
+--- Step 8: Computing percentile ranks within peer groups ---
+2026-08-22 21:44:02,966 [INFO] benchmarking: Computed percentile ranks for 37078 bank-quarter observations.
+2026-08-22 21:44:02,976 [INFO] pipeline: 
+--- Step 9: Computing composite early-warning scores ---
+2026-08-22 21:44:03,031 [INFO] benchmarking: Computed composite scores for 37078 bank-quarter observations.
+2026-08-22 21:44:03,032 [INFO] pipeline: 
+--- Step 10: Detecting trend flags ---
+2026-08-22 21:44:03,163 [INFO] benchmarking: Detected trend flags for 52 banks.
+2026-08-22 21:44:03,170 [INFO] pipeline: 
+--- Step 11: Saving Phase 2 results ---
+2026-08-22 21:44:03,458 [INFO] benchmarking: Saved Phase 2 results to database.
+2026-08-22 21:44:03,474 [INFO] pipeline: Phase 2 elapsed: 1.6 seconds
+2026-08-22 21:44:03,474 [INFO] pipeline: ============================================================
+2026-08-22 21:45:22,242 [INFO] database: Database initialized at data/iowa_banks.db
